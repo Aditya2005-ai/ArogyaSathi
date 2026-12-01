@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6ef">
+  <title>AarogyaSaathi · Family health companion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="ico-heart" viewBox="0 0 24 24"><path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.5a5.5 5.5 0 0 0 0-7.8Z"/><path d="M4 12h4l2-3 3 5 2-2h5"/></symbol>
+    <symbol id="ico-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></symbol>
+    <symbol id="ico-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-8-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-8A2 2 0 0 1 5.5 3h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.6 2.1l-1.2 1.2a15 15 0 0 0 4 4l1.2-1.2a2 2 0 0 1 2.1-.6l2.8.5a2 2 0 0 1 1.7 2.4Z"/></symbol>
+    <symbol id="ico-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 5v7h7m2-5v5l3 2"/></symbol>
+    <symbol id="ico-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2 2 4-4"/></symbol>
+    <symbol id="ico-speaker" viewBox="0 0 24 24"><path d="m11 5-6 4H2v6h3l6 4Zm4 4a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></symbol>
+  </defs></svg>
+  <header class="top"><div class="top-inner">
+    <div class="brand"><span class="brand-icon"><svg><use href="#ico-heart"/></svg></span><div><strong>AarogyaSaathi<span> AI</span></strong><small>FAMILY HEALTH COMPANION</small></div></div>
+    <a class="sos" href="tel:112"><svg><use href="#ico-phone"/></svg> SOS <span>·</span> 112</a>
+  </div></header>
+  <main>
+    <div class="intro">
+      <div><h1>How can I help <em>today?</em></h1><p>Speak naturally about a health concern for you or someone in your family.</p></div>
+      <label class="language">Voice language <select id="lang"><option value="mix">Hinglish</option><option value="hi">हिन्दी</option><option value="en">English</option></select></label>
+    </div>
+    <div class="layout">
+      <div class="primary">
+        <section class="voice" aria-labelledby="voice-title">
+          <span class="voice-mode" id="voiceMode">Browser voice</span>
+          <span class="ring ring-1"></span><span class="ring ring-2"></span>
+          <div class="voice-body">
+            <button id="mic" class="mic" aria-label="Start voice conversation" aria-pressed="false"><svg><use href="#ico-mic"/></svg></button>
+            <h2 id="voice-title">Tap to speak</h2>
+            <p id="status" role="status">One tap starts voice mode. Tap again to pause.</p>
+            <p id="emergencyNotice" class="emergency-notice" role="alert" hidden></p>
+            <div id="transcript" class="transcript" aria-label="Live voice transcript"></div>
+            <p id="voiceError" class="voice-error" role="alert" hidden></p>
+            <form id="ask"><input id="query" aria-label="Health concern" placeholder="Or type your concern…" maxlength="600" autocomplete="off"><button type="submit">Send</button></form>
+          </div>
+        </section>
+        <section id="conversation" class="card conversation" aria-labelledby="conversation-title">
+          <div class="card-head"><h2 id="conversation-title">Conversation</h2><button class="quiet" id="repeat" disabled><svg><use href="#ico-speaker"/></svg> Replay</button></div>
+          <div id="messages" class="messages" role="log" aria-live="polite"><p class="empty">Your transcript and care guidance will appear here.</p></div>
+          <div id="emergencyActions" class="actions" hidden><a class="sos" href="tel:112"><svg><use href="#ico-phone"/></svg> Call 112</a></div>
+          <div id="cooling" class="cooling" hidden><div><strong>Burn cooling timer</strong><p id="timer">20:00</p></div><button id="cool">Start timer</button><button class="quiet" id="stopTimer" hidden>Stop</button></div>
+        </section>
+      </div>
+      <aside>
+        <section class="card">
+          <div class="side-title"><span class="icon-tile"><svg><use href="#ico-history"/></svg></span><h2>Family health history</h2></div>
+          <form id="family"><label for="patient">Who are you asking for?</label><div class="inline"><select id="patient"></select><button id="addPatient" type="button" class="quiet" aria-expanded="false" aria-controls="newPatient">Add</button></div><div id="newPatient" class="inline" hidden><input id="patientName" aria-label="Family member name" placeholder="Name or nickname" maxlength="32"><button type="submit">Save</button></div></form>
+          <ul id="history" class="history"></ul>
+          <div class="privacy"><span>Stored on this device</span><button id="clear" class="quiet">Clear data</button></div>
+        </section>
+        <section class="card">
+          <div class="side-title"><span class="icon-tile gold"><svg><use href="#ico-calendar"/></svg></span><h2>Recovery check-ins</h2></div>
+          <p id="follow" class="follow" role="status">After a care conversation, schedule a check-in for the selected family member.</p>
+          <div class="inline wrap"><button id="check">Demo · 25 sec</button><button id="later" class="quiet">Tomorrow</button></div>
+          <p class="support">Say “demo follow-up” to schedule by voice. Keep this tab open for the reminder.</p>
+        </section>
+        <section class="card demo">
+          <h2>Try a demo</h2>
+          <div id="scenarios" class="scenarios"></div>
+          <label id="aiConsent" class="support" hidden><input type="checkbox" id="useClarifier"> Send unclear inputs to OpenAI for a follow-up question</label>
+        </section>
+      </aside>
+    </div>
+    <footer>Hackathon prototype · General information only · For an emergency in India, <a href="tel:112">call 112</a>.</footer>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</body></html>
